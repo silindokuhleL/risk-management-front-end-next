@@ -1,91 +1,108 @@
-# Laravel Breeze - Next.js Edition ▲
+# Risk Management Frontend
 
-## Introduction
+Next.js frontend integration shell for a Laravel Sanctum API with Spatie Permission roles and permissions.
 
-This repository is an implementation of the [Laravel Breeze](https://laravel.com/docs/starter-kits) application / authentication starter kit frontend in [Next.js](https://nextjs.org). All of the authentication boilerplate is already written for you - powered by [Laravel Sanctum](https://laravel.com/docs/sanctum), allowing you to quickly begin pairing your beautiful Next.js frontend with a powerful Laravel backend.
+This repository started from the Laravel Breeze Next.js stack and is used as the frontend authentication layer for the Risk Management / RBAC proof project.
 
-## Official Documentation
+## Portfolio Proof Status
 
-### Installation
+Current status:
 
-First, create a Next.js compatible Laravel backend by installing Laravel Breeze into a [fresh Laravel application](https://laravel.com/docs/installation) and installing Breeze's API scaffolding:
+- Public frontend repository: available.
+- Laravel Breeze / Next.js authentication shell: available.
+- Axios API client: available.
+- `useAuth` hook for Sanctum authentication: available.
+- Protected app layout and navigation shell: available.
+- Full risk dashboard UI proof: still to connect/capture.
+- Browser screenshots: still to capture after the frontend is connected to the backend locally.
+
+Related backend:
+
+- [rick-management-backend-api](https://github.com/silindokuhleL/rick-management-backend-api)
+
+## What This Project Proves
+
+- Next.js frontend integration with a Laravel API.
+- SPA-style authentication against Laravel Sanctum.
+- Reusable auth-aware React hooks.
+- Shared Axios client with backend credentials enabled.
+- Protected application layout for logged-in users.
+- Foundation for a risk-management interface powered by backend RBAC.
+
+## Tech Stack
+
+- Next.js 14
+- React 18
+- JavaScript
+- Tailwind CSS
+- Axios
+- SWR
+- Laravel Sanctum integration
+
+## Key Files
+
+```text
+src/hooks/auth.js          # Sanctum auth flow and middleware checks
+src/lib/axios.js           # Shared API client
+src/app/(auth)             # Guest/auth layout
+src/app/(app)              # Protected app layout
+src/components             # Shared UI primitives
+```
+
+## Local Setup
+
+Install dependencies:
 
 ```bash
-# Create the Laravel application...
-laravel new next-backend
-
-cd next-backend
-
-# Install Breeze and dependencies...
-composer require laravel/breeze --dev
-
-php artisan breeze:install api
-
-# Run database migrations...
-php artisan migrate
+npm install
 ```
 
-Next, ensure that your application's `APP_URL` and `FRONTEND_URL` environment variables are set to `http://localhost:8000` and `http://localhost:3000`, respectively.
-
-After defining the appropriate environment variables, you may serve the Laravel application using the `serve` Artisan command:
+Create the frontend environment file:
 
 ```bash
-# Serve the application...
-php artisan serve
+cp .env.example .env.local
 ```
 
-Next, clone this repository and install its dependencies with `yarn install` or `npm install`. Then, copy the `.env.example` file to `.env.local` and supply the URL of your backend:
+Set the backend URL:
 
-```
+```env
 NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
 ```
 
-Finally, run the application via `npm run dev`. The application will be available at `http://localhost:3000`:
+Run the frontend:
 
-```
+```bash
 npm run dev
 ```
 
-> Note: Currently, we recommend using `localhost` during local development of your backend and frontend to avoid CORS "Same-Origin" issues.
+Open:
 
-### Authentication Hook
-
-This Next.js application contains a custom `useAuth` React hook, designed to abstract all authentication logic away from your pages. In addition, the hook can be used to access the currently authenticated user:
-
-```js
-const ExamplePage = () => {
-    const { logout, user } = useAuth({ middleware: 'auth' })
-
-    return (
-        <>
-            <p>{user?.name}</p>
-
-            <button onClick={logout}>Sign out</button>
-        </>
-    )
-}
-
-export default ExamplePage
+```text
+http://localhost:3000
 ```
 
-> Note: You will need to use [optional chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining) (`user?.name` instead of `user.name`) when accessing properties on the user object to account for Next.js's initial server-side render.
+## Backend Requirements
 
-### Named Routes
+The Laravel backend should be running with:
 
-For convenience, [Ziggy](https://github.com/tighten/ziggy#spas-or-separate-repos) may be used to reference your Laravel application's named route URLs from your React application.
+- Sanctum configured.
+- CORS/session domains configured for the frontend URL.
+- Seeded users, roles, and permissions.
+- `/api/user` returning the authenticated user with roles and permissions.
 
-## Contributing
+## Verification Checklist
 
-Thank you for considering contributing to Breeze Next! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- [ ] `npm install` completes successfully.
+- [ ] `npm run lint` passes.
+- [ ] `npm run build` passes.
+- [ ] Login works against the Laravel backend.
+- [ ] `/api/user` returns user, roles, and permissions after login.
+- [ ] Admin user sees admin-level navigation.
+- [ ] Super admin user sees user-management capability.
+- [ ] Browser screenshots captured for login, dashboard shell, and role-aware UI.
 
-## Code of Conduct
+## Portfolio Notes
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+This frontend should be shown together with the Laravel backend. The backend currently carries the stronger RBAC evidence because it contains the Spatie Permission migrations, role/permission seeder, seeded users, Sanctum auth routes, and authenticated `/api/user` endpoint.
 
-## Security Vulnerabilities
-
-Please review [our security policy](https://github.com/laravel/breeze-next/security/policy) on how to report security vulnerabilities.
-
-## License
-
-Laravel Breeze Next is open-sourced software licensed under the [MIT license](LICENSE.md).
+The next proof step is to run both projects locally, log in as the seeded admin and super admin users, and capture Browser screenshots that show different permission scopes.
