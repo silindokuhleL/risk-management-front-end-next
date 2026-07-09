@@ -13,8 +13,9 @@ Current status:
 - Axios API client: available.
 - `useAuth` hook for Sanctum authentication: available.
 - Protected app layout and navigation shell: available.
-- Full risk dashboard UI proof: still to connect/capture.
-- Browser screenshots: still to capture after the frontend is connected to the backend locally.
+- Risk Register page at `/risks`: available.
+- Browser-verified Laravel API integration: available.
+- Seeded risk records render from the backend with owners, statuses, inherent scores, residual scores, and review dates.
 
 Related backend:
 
@@ -28,6 +29,8 @@ Related backend:
 - Shared Axios client with backend credentials enabled.
 - Protected application layout for logged-in users.
 - Foundation for a risk-management interface powered by backend RBAC.
+- A real risk-domain page that consumes the protected Laravel `/api/risks` endpoint.
+- Summary cards and tabular risk records backed by seeded API data.
 
 ## Tech Stack
 
@@ -46,6 +49,7 @@ src/hooks/auth.js          # Sanctum auth flow and middleware checks
 src/lib/axios.js           # Shared API client
 src/app/(auth)             # Guest/auth layout
 src/app/(app)              # Protected app layout
+src/app/(app)/risks        # Risk Register API proof page
 src/components             # Shared UI primitives
 ```
 
@@ -89,20 +93,45 @@ The Laravel backend should be running with:
 - CORS/session domains configured for the frontend URL.
 - Seeded users, roles, and permissions.
 - `/api/user` returning the authenticated user with roles and permissions.
+- `/api/risks` returning permission-protected risk register data.
 
 ## Verification Checklist
 
-- [ ] `npm install` completes successfully.
-- [ ] `npm run lint` passes.
-- [ ] `npm run build` passes.
-- [ ] Login works against the Laravel backend.
-- [ ] `/api/user` returns user, roles, and permissions after login.
-- [ ] Admin user sees admin-level navigation.
-- [ ] Super admin user sees user-management capability.
-- [ ] Browser screenshots captured for login, dashboard shell, and role-aware UI.
+- [x] `npm install` completes successfully.
+- [x] `npm run lint` passes.
+- [x] `npm run build` passes.
+- [x] Login works against the Laravel backend.
+- [x] `/api/user` returns user, roles, and permissions after login.
+- [x] Admin user sees admin-level navigation.
+- [x] Super admin user sees user-management capability.
+- [x] Browser verification completed for login, dashboard shell, and role-aware UI.
+- [x] Browser verification completed for `/risks` rendering seeded API records.
+
+## Risk Register Proof
+
+Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:8000` and this frontend on `http://localhost:3000`.
+
+Seeded admin login:
+
+```text
+Email: Luyanda@gmail.com
+Password: password
+Role: admin
+```
+
+Browser verification confirmed:
+
+- Login reaches the protected dashboard as `Luyanda`.
+- Sidebar exposes the `Risk Register` link for the admin user.
+- `/risks` loads from the Laravel `/api/risks?per_page=20` endpoint.
+- Three seeded records render in the table:
+  - `Unauthorised access to risk data` owned by `Sinokuhle`, status `mitigating`, inherent score `20`, residual score `8`.
+  - `Delayed action plan follow-up` owned by `Luyanda`, status `monitoring`, inherent score `12`, residual score `6`.
+  - `Incomplete control evidence` owned by `Luyanda`, status `open`, inherent score `15`, residual score `8`.
+- Summary cards show `3` total risks, `1` open risk, `1` mitigating risk, and `1` high inherent risk.
 
 ## Portfolio Notes
 
-This frontend should be shown together with the Laravel backend. The backend currently carries the stronger RBAC evidence because it contains the Spatie Permission migrations, role/permission seeder, seeded users, Sanctum auth routes, and authenticated `/api/user` endpoint.
+This frontend should be shown together with the Laravel backend. The backend carries the RBAC/auth evidence through Spatie Permission migrations, role/permission seeders, seeded users, Sanctum auth routes, authenticated `/api/user`, and the protected `/api/risks` workflow.
 
-The next proof step is to run both projects locally, log in as the seeded admin and super admin users, and capture Browser screenshots that show different permission scopes.
+The next proof step is optional polish: rename or explain the typoed backend repository name, then expand the risk workflow with controls, action plans, or reporting views.
