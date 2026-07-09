@@ -25,7 +25,7 @@ Current status:
 
 Related backend:
 
-- [rick-management-backend-api](https://github.com/silindokuhleL/rick-management-backend-api)
+- [risk-management-backend-api](https://github.com/silindokuhleL/risk-management-backend-api)
 
 ## What This Project Proves
 
