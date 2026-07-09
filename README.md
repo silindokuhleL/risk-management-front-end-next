@@ -132,6 +132,8 @@ The Laravel backend should be running with:
 
 Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:8000` and this frontend on `http://localhost:3000`.
 
+![Dashboard summary proof](public/proof/dashboard-summary.png)
+
 Seeded admin login:
 
 ```text
