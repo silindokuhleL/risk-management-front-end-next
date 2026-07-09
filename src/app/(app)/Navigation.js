@@ -53,8 +53,8 @@
                         {permissions.includes('view action plans') && (
                             <div>
                                 <NavLink
-                                    href="/action_plans"
-                                    active={usePathname() === '/action_plans'}
+                                    href="/action-plans"
+                                    active={usePathname() === '/action-plans'}
                                 >
                                     Action Plans
                                 </NavLink>
