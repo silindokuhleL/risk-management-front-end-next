@@ -134,13 +134,11 @@ Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:800
 
 ![Dashboard summary proof](public/proof/dashboard-summary.png)
 
-Seeded admin login:
+Local demo access:
 
-```text
-Email: Luyanda@gmail.com
-Password: password
-Role: admin
-```
+Seed users and role assignments are created by the related backend seeders.
+Use only local test credentials from your own seeded environment, and rotate
+all credentials before any deployment.
 
 Browser verification confirmed:
 
@@ -156,13 +154,11 @@ Browser verification confirmed:
 
 Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:8000` and this frontend on `http://localhost:3000`.
 
-Seeded admin login:
+Local demo access:
 
-```text
-Email: Luyanda@gmail.com
-Password: password
-Role: admin
-```
+Seed users and role assignments are created by the related backend seeders.
+Use only local test credentials from your own seeded environment, and rotate
+all credentials before any deployment.
 
 Browser verification confirmed:
 
@@ -179,13 +175,11 @@ Browser verification confirmed:
 
 Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:8000` and this frontend on `http://localhost:3000`.
 
-Seeded admin login:
+Local demo access:
 
-```text
-Email: Luyanda@gmail.com
-Password: password
-Role: admin
-```
+Seed users and role assignments are created by the related backend seeders.
+Use only local test credentials from your own seeded environment, and rotate
+all credentials before any deployment.
 
 Browser verification confirmed:
 
@@ -202,13 +196,11 @@ Browser verification confirmed:
 
 Verified locally on 2026-07-09 with the Laravel backend on `http://localhost:8000` and this frontend on `http://localhost:3000`.
 
-Seeded admin login:
+Local demo access:
 
-```text
-Email: Luyanda@gmail.com
-Password: password
-Role: admin
-```
+Seed users and role assignments are created by the related backend seeders.
+Use only local test credentials from your own seeded environment, and rotate
+all credentials before any deployment.
 
 Browser verification confirmed:
 
